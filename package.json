@@ -1,0 +1,78 @@
+{
+  "activationEvents": [
+    "onCommand:grokPromptStudio.insertTemplate",
+    "onCommand:grokPromptStudio.insertCodeReview",
+    "onCommand:grokPromptStudio.insertExplainCode",
+    "onCommand:grokPromptStudio.insertGenerateTests",
+    "onCommand:grokPromptStudio.insertDebug",
+    "onCommand:grokPromptStudio.buildApiPayload"
+  ],
+  "categories": [
+    "Other",
+    "Snippets"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "grokPromptStudio.insertTemplate",
+        "title": "Grok Prompt Studio: Insert Prompt Template…"
+      },
+      {
+        "command": "grokPromptStudio.insertCodeReview",
+        "title": "Grok Prompt Studio: Insert Code Review Prompt"
+      },
+      {
+        "command": "grokPromptStudio.insertExplainCode",
+        "title": "Grok Prompt Studio: Insert Explain Code Prompt"
+      },
+      {
+        "command": "grokPromptStudio.insertGenerateTests",
+        "title": "Grok Prompt Studio: Insert Generate Tests Prompt"
+      },
+      {
+        "command": "grokPromptStudio.insertDebug",
+        "title": "Grok Prompt Studio: Insert Debug Prompt"
+      },
+      {
+        "command": "grokPromptStudio.buildApiPayload",
+        "title": "Grok Prompt Studio: Build Grok API Payload from Selection"
+      }
+    ],
+    "configuration": {
+      "properties": {
+        "grokPromptStudio.apiKey": {
+          "default": "",
+          "description": "Your xAI / Grok API key (BYOK). Used only as the Authorization bearer key when you send a request; it is never embedded in generated payloads. Leave empty if you prefer to add it yourself.",
+          "type": "string"
+        },
+        "grokPromptStudio.model": {
+          "default": "grok-4",
+          "description": "Grok model name to put in generated chat-completions payloads. Change this to any model your xAI account can access.",
+          "type": "string"
+        }
+      },
+      "title": "Grok Prompt Studio"
+    }
+  },
+  "description": "Build better prompts for Grok: insert code-review / explain / test / debug prompt templates and build Grok API chat-completions payloads from selected code (BYOK).",
+  "displayName": "Grok Prompt Studio",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "keywords": [
+    "grok",
+    "xai",
+    "prompt",
+    "ai",
+    "code review"
+  ],
+  "license": "MIT",
+  "main": "./extension.js",
+  "name": "grok-prompt-studio",
+  "publisher": "grok-prompt-studio",
+  "scripts": {
+    "check": "node --check extension.js && node --check lib/prompt.js && node --check test/smoke.js",
+    "test": "node test/smoke.js"
+  },
+  "version": "0.1.0"
+}
